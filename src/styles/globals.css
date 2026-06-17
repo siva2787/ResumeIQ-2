@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg: #F8F6F1;
+    --bg2: #F2EFE8;
+    --surface: #FFFFFF;
+    --border: #E8E3D9;
+    --border2: #D4CEC0;
+    --text: #1A1714;
+    --text2: #5C5650;
+    --text3: #9B958C;
+    --ink: #2D2926;
+    --accent: #2D6A4F;
+    --accent-light: #D8EDDF;
+    --accent2: #5C4B8A;
+    --accent2-light: #EBE6F5;
+    --warn: #C45C1A;
+    --warn-light: #FAEADE;
+    --red: #B8354B;
+    --red-light: #FAE4E8;
+    --gold: #9A7B2E;
+    --gold-light: #F5EDD3;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg2);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border2);
+    border-radius: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: normal;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  @media (max-width: 640px) {
+    .app-container {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+}
+
+@layer components {
+  .skeleton {
+    background: linear-gradient(90deg,
+        var(--bg2) 25%,
+        var(--border) 50%,
+        var(--bg2) 75%);
+    background-size: 400% 100%;
+    animation: shimmer 1.6s infinite;
+    border-radius: 8px;
+  }
+
+  .scan-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    position: absolute;
+    width: 100%;
+    animation: scanDown 2s ease-in-out infinite;
+  }
+
+  .step-spinner {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    border-top-color: transparent;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .toggle-track {
+    width: 38px;
+    height: 21px;
+    border-radius: 11px;
+    background: var(--border2);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .toggle-track.on {
+    background: var(--accent);
+  }
+
+  .toggle-track::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: white;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .toggle-track.on::after {
+    transform: translateX(17px);
+  }
+
+  .roast-card {
+    background: linear-gradient(135deg, #FFF5F7, #FFF8F0);
+    border: 1.5px solid #FACDD4;
+  }
+
+  .scan-lines-bg {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+        transparent,
+        transparent 10px,
+        rgba(45, 106, 79, 0.04) 10px,
+        rgba(45, 106, 79, 0.04) 11px);
+  }
+
+  /* Animation utility classes */
+  .animate-fade-up {
+    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.35s ease both;
+  }
+
+  .animate-pop-in {
+    animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-blink {
+    animation: blink 1.8s infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 1.6s infinite;
+  }
+
+  .animate-scan-down {
+    animation: scanDown 2s ease-in-out infinite;
+  }
+
+  .animate-spin {
+    animation: spin 0.8s linear infinite;
+  }
+
+  .animate-shake {
+    animation: shake 0.4s ease;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Instrument Serif', serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-sans {
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--accent), #52B788);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .jd-bar-gradient {
+    background: linear-gradient(90deg, var(--accent), #52B788);
+  }
+}
+
+/* Keyframes — must be outside @layer so they're always available */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  60% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400% 0;
+  }
+
+  100% {
+    background-position: 400% 0;
+  }
+}
+
+@keyframes scanDown {
+  0% {
+    top: 0%;
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-8px);
+  }
+
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+/* ── Add these to your global CSS file ── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-section {
+    display: block !important;
+  }
+
+  /* Page breaks between sections */
+  .print-section {
+    page-break-before: always;
+  }
+
+  .print-section:first-of-type {
+    page-break-before: avoid;
+  }
+
+  /* Reset backgrounds for print */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
