@@ -62,6 +62,7 @@ export interface Suggestion {
 export interface InterviewQuestions {
   technical: string[];
   role_based?: string[];
+  roleBased?: string[];
   project: string[];
   scenario?: string[];
   // Legacy field kept optional for backward compatibility with older AI responses
