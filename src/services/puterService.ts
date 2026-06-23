@@ -52,7 +52,6 @@ function readFileAsText(file: File): Promise<string> {
   });
 }
 
-// Extract text from PDF using PDF.js (loaded via CDN in index.html)
 async function extractTextFromPDF(file: File): Promise<string> {
   try {
     const base64 = await readFileAsBase64(file);
@@ -74,7 +73,19 @@ async function extractTextFromPDF(file: File): Promise<string> {
 
     return pages.join('\n\n');
   } catch {
-    return ''; // fallback — empty means Groq gets prompt only
+    return '';
+  }
+}
+
+async function extractTextFromDOCX(file: File): Promise<string> {
+  try {
+    const mammoth = (window as any).mammoth;
+    if (!mammoth) throw new Error('Mammoth not loaded');
+    const arrayBuffer = await file.arrayBuffer();
+    const result = await mammoth.extractRawText({ arrayBuffer });
+    return result.value ?? '';
+  } catch {
+    return '';
   }
 }
 
@@ -103,16 +114,23 @@ export async function runResumeAnalysis(
   const prompt = buildAnalysisPrompt(form, options);
   let raw = '';
 
+  const isDocx =
+    originalFile?.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+    /\.docx$/i.test(originalFile?.name ?? '');
+
   if (originalFile?.type === 'application/pdf') {
     const base64Data = await readFileAsBase64(originalFile);
-    // sendPDFPrompt: tries Puter first, if fails → Groq with extracted text
     const extractedText = await extractTextFromPDF(originalFile);
     raw = await sendPDFPrompt(base64Data, extractedText, prompt, AI_MODEL);
+  } else if (isDocx) {
+    const text = await extractTextFromDOCX(originalFile!);
+    if (!text) throw new Error('Could not extract text from DOCX. Please try a PDF instead.');
+    raw = await sendPrompt(`Resume content:\n\n${text}\n\n${prompt}`, AI_MODEL);
   } else if (originalFile?.type === 'text/plain') {
     const text = await readFileAsText(originalFile);
     raw = await sendPrompt(`Resume content:\n\n${text}\n\n${prompt}`, AI_MODEL);
   } else {
-    throw new Error('Unsupported file type. Please upload a PDF or text file.');
+    throw new Error('Unsupported file type. Please upload a PDF, DOCX, or TXT file.');
   }
 
   return parseAIResponse(raw) as AnalysisResult;

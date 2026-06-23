@@ -56,8 +56,12 @@ export function UploadZone() {
         y: dragOver ? -4 : 0,
         boxShadow: dragOver ? 'var(--shadow-lg)' : 'var(--shadow-sm)',
       }}
+      whileHover={{
+        scale: 1.02,
+        boxShadow: '0 0 0 3px var(--accent-light), 0 16px 40px -10px rgba(45, 106, 79, 0.4)',
+      }}
       transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-      className="border-2 border-dashed rounded-xl p-16 text-center cursor-pointer relative overflow-hidden transition-all duration-300 group hover:shadow-md hover:border-[var(--text3)]"
+      className="border-2 border-dashed rounded-xl p-16 text-center cursor-pointer relative overflow-hidden transition-all duration-300 group hover:border-[var(--accent)]"
       id="upload-zone"
       role="button"
       tabIndex={0}
