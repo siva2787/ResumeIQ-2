@@ -76,7 +76,9 @@ async function callPuterOnce(messages: any[], model: string): Promise<string> {
         );
     } catch (err: any) {
         if (isPuterQuotaError(err)) throw new Error('PUTER_QUOTA_EXCEEDED');
-        throw err;
+        if (err instanceof Error) throw err;
+        const detail = err?.error?.message ?? err?.message ?? err?.error;
+        throw new Error(typeof detail === 'string' ? detail : JSON.stringify(err));
     }
 
     const msg = response?.message ?? response;
@@ -164,7 +166,7 @@ export async function sendPrompt(prompt: string, model: string): Promise<string>
 }
 
 export async function sendPDFPrompt(
-    base64Data: string,
+    puterPath: string,
     extractedText: string,
     prompt: string,
     model: string
@@ -173,7 +175,7 @@ export async function sendPDFPrompt(
         return await callPuter([{
             role: 'user',
             content: [
-                { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: base64Data } },
+                { type: 'file', puter_path: puterPath },
                 { type: 'text', text: prompt },
             ],
         }], model);

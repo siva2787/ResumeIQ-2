@@ -105,7 +105,7 @@ export async function deleteFileFromPuter(path: string): Promise<void> {
 }
 
 export async function runResumeAnalysis(
-  _filePath: string,
+  filePath: string,
   form: JobTargetForm,
   options: AnalysisOptions,
   originalFile?: File
@@ -119,9 +119,8 @@ export async function runResumeAnalysis(
     /\.docx$/i.test(originalFile?.name ?? '');
 
   if (originalFile?.type === 'application/pdf') {
-    const base64Data = await readFileAsBase64(originalFile);
     const extractedText = await extractTextFromPDF(originalFile);
-    raw = await sendPDFPrompt(base64Data, extractedText, prompt, AI_MODEL);
+    raw = await sendPDFPrompt(filePath, extractedText, prompt, AI_MODEL);
   } else if (isDocx) {
     const text = await extractTextFromDOCX(originalFile!);
     if (!text) throw new Error('Could not extract text from DOCX. Please try a PDF instead.');
