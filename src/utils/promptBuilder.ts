@@ -1,6 +1,6 @@
 import type { AnalysisOptions, JobTargetForm } from '@/types';
 
-const AI_MODEL = import.meta.env.VITE_AI_MODEL ?? 'claude-sonnet-4-5';
+const AI_MODEL = 'claude-sonnet-5-6';
 
 export function buildAnalysisPrompt(
   form: JobTargetForm,
