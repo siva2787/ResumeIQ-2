@@ -6,7 +6,7 @@ export function Footer() {
           ResumeIQ · Free AI Resume Analysis
         </div>
         <div className="flex items-center gap-4">
-          <span>Powered by <strong>Puter.js</strong> + <strong>claude-sonnet-4-5</strong></span>
+          <span>Powered by <strong>Puter.js</strong> + <strong>claude-sonnet-5-6</strong></span>
           <span className="hidden sm:inline opacity-30">|</span>
           <span className="font-mono text-[11px]">v1.0.0</span>
         </div>
