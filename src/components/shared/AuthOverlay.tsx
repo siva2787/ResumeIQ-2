@@ -156,7 +156,7 @@ export function AuthOverlay() {
 
         {/* Footer */}
         <div className="mt-6 flex flex-col gap-1">
-          <p style={{ fontSize: 12, color: 'var(--text3)' }}>Powered by <strong>claude-sonnet-4-5</strong></p>
+          <p style={{ fontSize: 12, color: 'var(--text3)' }}>Powered by <strong>claude-sonnet-5-6</strong></p>
           <p style={{ fontSize: 11, color: 'var(--text3)', opacity: 0.6 }}>No credit card. No API key. No waitlist.</p>
         </div>
       </motion.div>
